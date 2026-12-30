@@ -1,7 +1,0 @@
-node_modules
-dist
-blender/sortie*
-*.blend1
-__pycache__
-# Vidéos d'origine ; celles du site sont dans public/videos
-/videos
