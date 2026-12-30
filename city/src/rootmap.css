@@ -1,0 +1,28 @@
+/* Rootmap : ce qui change par rapport à FaisChap City */
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--b950);color:#fff;font:800 18px/1 var(--affiche);font-stretch:80%;font-variant-numeric:tabular-nums}
+.rootmap .marque p{max-width:300px}
+.rootmap #etiquettes button{padding:3px 14px 3px 3px;gap:8px}.rootmap #etiquettes b{font-size:14px}.rootmap #etiquettes .num{width:30px;height:30px;font-size:15px}
+.rootmap .fil{display:none}
+
+/* Fiche d'un module */
+.fiche{display:flex;flex-direction:column}.contenu{flex:1;animation:fondu .35s}
+.grand{display:block;font:800 104px/.8 var(--affiche);font-stretch:75%;color:var(--c300);font-variant-numeric:tabular-nums;margin:6px 0 20px}
+.fiche h2{font:800 40px/.95 var(--affiche);font-stretch:78%;text-wrap:balance}.chapo{font-size:18px;line-height:1.45;color:var(--b600);margin:12px 0 26px}
+.fiche h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.fonctions li{border-top:1px solid var(--c100);padding:11px 0;font-weight:500;line-height:1.35;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fonctions em{flex:none;font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--b600);border-radius:99px;padding:2px 10px}
+.voisins{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:28px -32px -32px;background:var(--c100);border-top:2px solid var(--c100)}.voisins button{background:#fff;min-height:76px;padding:12px 20px 12px 32px;text-align:left;font-weight:600;line-height:1.25;font-size:15px}.voisins button:last-child{text-align:right;padding:12px 32px 12px 20px}.voisins button:hover{background:var(--c50)}.voisins small{display:block}.voisins :focus-visible{outline-offset:-4px}
+
+/* Liste */
+.rootmap #liste{padding:180px 28px 40px}#liste h2 button{display:flex;align-items:center;gap:12px;text-align:left;min-height:44px}#liste h2 button:hover{text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:899px){
+ .rootmap #ville,.rootmap #etiquettes{inset:150px 0 76px}.rootmap.ouvert #ville{inset:0}
+ .rootmap #etiquettes button{padding:2px;min-width:44px;justify-content:center}.rootmap #etiquettes .nom{display:none}.rootmap #etiquettes .num{width:40px;height:40px;font-size:17px}
+ .rootmap .fil{position:fixed;inset:auto 0 0;display:flex;gap:6px;overflow-x:auto;padding:12px 16px 16px;background:#fff;z-index:2;scrollbar-width:none}
+ .fil button{flex:none;display:flex;align-items:center;gap:8px;height:48px;padding:0 16px 0 5px;border-radius:99px;background:var(--c50);font-weight:600;font-size:14px;white-space:nowrap}.fil .num{width:38px;height:38px;font-size:16px}
+ .rootmap .commandes{bottom:88px}.rootmap.ouvert .fil{display:none}.rootmap #toast{bottom:146px}
+ .rootmap #liste{padding:150px 0 0}
+ #panneau.fiche{padding:20px 20px 0}.grand{font-size:60px;margin:0 0 12px}.fiche h2{font-size:32px;padding-right:0}.chapo{font-size:16px;margin:8px 0 18px}
+ .voisins{margin:20px -20px 0;position:sticky;bottom:0}.voisins button{min-height:64px;padding:8px 12px 8px 20px;font-size:14px}.voisins button:last-child{padding:8px 20px 8px 12px}
+}

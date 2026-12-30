@@ -1,0 +1,41 @@
+/**
+ * Cartographie des modules fonctionnels de FaisChap, dans l'ordre du document.
+ * id = nom du bâtiment dans blender/rootmap.py ; x, z, h = place et hauteur de l'étiquette.
+ * Une fonction écrite [texte] est à confirmer.
+ */
+export const MODULES = [
+  { id: 'decouverte', nom: 'Découverte', court: 'Découverte', x: -6, z: -12, h: 8,
+    phrase: 'Le visiteur regarde les produits en vidéo, même sans compte.',
+    fonctions: ['Fil d’actualité des vidéos produits avec Call To Action', 'Affichage des prix et descriptions', 'Consultation des commentaires', 'Navigation sans création de compte', 'Publication d’articles'] },
+  { id: 'studio', nom: 'Studio', court: 'Studio', x: -18, z: 0, h: 8.2,
+    phrase: 'Permet de créer et publier des contenus.',
+    fonctions: ['Importation depuis la galerie', 'Importation depuis TikTok', 'Prise de photo en temps réel', 'Publication de contenus'] },
+  { id: 'live', nom: 'Live Shopping', court: 'Live', x: -18, z: -12, h: 14,
+    phrase: 'Le vendeur présente ses produits en direct, le client commande sans quitter le live.',
+    fonctions: ['Lancement de lives commerciaux', 'Ajout d’un ou plusieurs produits au live', 'Présentation des produits en direct', 'Consultation des produits pendant un live', 'Sélection de produits', 'Commande directement pendant le live'] },
+  { id: 'boutiques', nom: 'Gestion des vendeurs et boutiques', etiquette: 'Vendeurs et boutiques', court: 'Boutiques', x: -18, z: 12, h: 7,
+    phrase: 'Le vendeur gère sa boutique, ses produits, ses commandes et ses revenus.',
+    fonctions: ['Gestion des informations de boutique', 'Gestion du catalogue produits', 'Ajout et modification de produits', 'Gestion des prix et des stocks', 'Publication de vidéos produits', 'Gestion des commandes', 'Consultation des relevés de ventes', 'Consultation des frais et reversements'] },
+  { id: 'commandes', nom: 'Commandes et paiements', court: 'Commandes', x: 6, z: -12, h: 8.6,
+    phrase: 'Le client commande, indique son adresse et paie dans l’application.',
+    fonctions: ['Commande intégrée à l’application', 'Renseignement de l’adresse de livraison', 'Calcul et affichage des frais de livraison', 'Confirmation de commande', 'Paiement via GeniusPay', 'Confirmation de réception et de paiement'] },
+  { id: 'panier', nom: 'Panier', court: 'Panier', x: 6, z: 0, h: 5.6,
+    phrase: 'Le client retrouve toutes ses commandes, classées par état.',
+    fonctions: ['Consultation des commandes validées', 'Consultation des commandes en cours', 'Consultation des commandes non validées', 'Consultation du détail des commandes'] },
+  { id: 'wallet', nom: 'Wallet', court: 'Wallet', x: 18, z: -12, h: 6.6,
+    phrase: 'L’utilisateur consulte son solde et suit son argent.',
+    fonctions: ['Consultation du solde du portefeuille', ['Consultation des transactions'], ['Gestion des entrées et sorties d’argent'], ['Suivi des opérations financières']],
+    note: 'Les fonctions « à confirmer » dépendent des capacités réelles du Wallet.' },
+  { id: 'livraison', nom: 'FaisChap Delivery', court: 'Delivery', x: 18, z: 0, h: 5.6,
+    phrase: 'Permet d’organiser et de suivre la livraison des commandes.',
+    fonctions: ['Gestion des zones de livraison', 'Attribution des colis aux prestataires', 'Gestion des livreurs titulaires et remplaçants', 'Gestion des livraisons Express et Reportées', 'Ramassage des colis', 'Suivi des livraisons', 'Confirmation de réception par QR code', 'Gestion des colis refusés'] },
+  { id: 'support', nom: 'Support', court: 'Support', x: 6, z: 12, h: 7.9,
+    phrase: 'L’utilisateur bloqué trouve vite quelqu’un pour l’aider.',
+    fonctions: ['Assistance téléphonique', 'Assistance par WhatsApp', 'Assistance par chat', 'Accompagnement en cas de difficulté d’utilisation'] },
+  { id: 'profil', nom: 'Profil et paramètres', court: 'Profil', x: 18, z: 12, h: 5.8,
+    phrase: 'Permet à l’utilisateur de gérer son identité et ses préférences sur FaisChap.',
+    fonctions: ['Consultation et modification du profil', 'Gestion des informations personnelles', 'Gestion des paramètres du compte', 'Gestion des préférences utilisateur'] },
+  { id: 'notifications', nom: 'Notifications', court: 'Notifs', x: -6, z: 12, h: 7.6,
+    phrase: 'Permet d’informer les utilisateurs des événements importants de leur activité.',
+    fonctions: ['Notifications de nouvelles commandes', 'Notifications de changement de statut des commandes', 'Notifications liées aux livraisons', 'Notifications de paiement', 'Notifications liées aux activités des lives'] },
+].map((m, i) => ({ ...m, numero: String(i + 1).padStart(2, '0'), fonctions: m.fonctions.map(f => Array.isArray(f) ? { nom: f[0], aConfirmer: true } : { nom: f }) }));
